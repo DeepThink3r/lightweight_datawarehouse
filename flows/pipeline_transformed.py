@@ -8,38 +8,38 @@ if str(ROOT_DIR) not in sys.path:
 
 from prefect import flow, task
 
-from tasks.int_salesman_cleansed import transform_dim_salesman
-from tasks.int_territories_cleansed import transform_dim_territories
-from tasks.int_customers_cleansed import transform_dim_customers
-from tasks.int_products_cleansed import transform_dim_products
-from tasks.int_salesorder_merged import transform_fact_sales
+from tasks.int_salesman_cleansed import transform_salesman_cleansed
+from tasks.int_territories_cleansed import transform_territories_cleansed
+from tasks.int_customers_cleansed import transform_customers_cleansed
+from tasks.int_products_cleansed import transform_products_cleansed
+from tasks.int_salesorder_merged import transform_salesorder_merged
 
 
 @task(name='transformed.dim_salesman', retries=2, retry_delay_seconds=10, log_prints=True)
-def task_dim_salesman():
-    transform_dim_salesman()
+def task_salesman_cleansed():
+    transform_salesman_cleansed()
 
 @task(name='transformed.dim_territories', retries=2, retry_delay_seconds=10, log_prints=True)
 def task_dim_territories():
-    transform_dim_territories()
+    transform_territories_cleansed()
 
 @task(name='transformed.dim_customers', retries=2, retry_delay_seconds=10, log_prints=True)
 def task_dim_customers():
-    transform_dim_customers()
+    transform_customers_cleansed()
 
 @task(name='transformed.dim_products', retries=2, retry_delay_seconds=10, log_prints=True)
 def task_dim_produtcs():
-    transform_dim_products()
+    transform_products_cleansed()
 
 @task(name='transformed.fact_sales', retries=2, retry_delay_seconds=10, log_prints=True)
 def task_fact_sales():
-    transform_fact_sales()
+    transform_salesorder_merged()
 
 
 @flow(name='Pipeline transform', log_prints=True)
 def pipeline_notebook_transform():
 
-    t_dim_salesman = task_dim_salesman.submit()
+    t_dim_salesman = transform_salesorder_merged.submit()
     t_dim__territories = task_dim_territories.submit()
     t_dim_customers = task_dim_customers.submit()
     t_dim_products = task_dim_produtcs.submit()

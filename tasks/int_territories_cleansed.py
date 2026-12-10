@@ -9,7 +9,7 @@ import polars as pl
 from utils.connections import get_postgres_connection
 from adbc_driver_postgresql import dbapi
 
-def transform_dim_territories() -> None:
+def transform_territories_cleansed() -> None:
 
     uri_connection_pgsql = get_postgres_connection()
 
@@ -43,4 +43,4 @@ def transform_dim_territories() -> None:
         conn.commit()
 
 if __name__ == '__main__':
-    transform_dim_territories()
+    transform_territories_cleansed()
