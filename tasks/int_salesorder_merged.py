@@ -70,7 +70,7 @@ def transform_fact_sales() -> None:
                     ELSE 0
                 END overdueorders,	
                 productid,
-                quantity
+                quantity,
                 unitprice,
                 discount,
                 (unitprice * (1 - discount)) as unitpricediscount
