@@ -28,9 +28,11 @@ def transform_fact_sales() -> None:
             leadtime,
             overdueorders,
             productid,
+            quantity,
             unitprice,
             discount,
-            unitpricediscount
+            unitpricediscount,
+            total_price
         )
         with convert_type as (
             select
@@ -68,12 +70,16 @@ def transform_fact_sales() -> None:
                     ELSE 0
                 END overdueorders,	
                 productid,
+                quantity
                 unitprice,
                 discount,
                 (unitprice * (1 - discount)) as unitpricediscount
             from convert_type 
         )
-        select * from calculated
+        select 
+            c.*,
+            (quantity * unitpricediscount) as total_price
+        from calculated c
     """
 
     with dbapi.connect(uri_connection_pgsql) as conn:
